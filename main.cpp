@@ -85,6 +85,25 @@ void read(CourseGrade &cg)
     if (ifs.eof()) print("Reading done! ");
 }
 
+void computeSort(CourseGrade &cg)
+{
+    println("Sort the grade...");
+    for (auto &g : cg) {
+        g.total = score(g);
+    }
+    stable_sort(cg, [](auto &g1, auto &g2) { return g1.total <= g2.total; });
+    println("Processing done!");
+}
+//打印学生姓名，成绩
+void printCoureseGrade(CourseGrade &cg)
+{
+    print("Course:{}\n Credit:{}\n", "software construction and implementation", 5);
+    print("name   total\n");
+    for (auto g : cg) {
+        print("{:<10}    {:<.1f}\n", g.name, g.total);
+    }
+}
+//第三层分解，添加错误检测
 istream &operator>>(istream &is, Grade &g)
 {
     println("Read a stuent grade...");
@@ -107,25 +126,7 @@ istream &operator>>(istream &is, Grade &g)
     return is;
 }
 
-void computeSort(CourseGrade &cg)
-{
-    println("Sort the grade...");
-    for (auto &g : cg) {
-        g.total = score(g);
-    }
-    stable_sort(cg, [](auto &g1, auto &g2) { return g1.total <= g2.total; });
-    println("Processing done!");
-}
-//打印学生姓名，成绩
-/*void printCoureseGrade(CourseGrade &cg)
-{
-    print("Course:{}\n Credit:{}\n", "software construction and implementation", 5);
-    print("name   total\n");
-    for (auto g : cg) {
-        print("{:<10}    {:<.1f}\n", g.name, g.total);
-    }
-}
-*/
+
 template<typename T>
 concept Numeric = std::integral<T> || std::floating_point<T>;
 
