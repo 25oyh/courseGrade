@@ -17,8 +17,11 @@ target_compile_features(courseGrade PRIVATE cxx_std_23)
 target_sources(courseGrade
     PRIVATE
         main.cpp
+        coursegrade.dat
+printCoureseGrade.cpp
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
+
 )
 
 # Deployment settings
@@ -28,7 +31,7 @@ install(TARGETS courseGrade
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
-
+configure_file(coursegrade.dat ${CMAKE_BINARY_DIR}/coursegrade.dat COPYONLY)
 
 
 
