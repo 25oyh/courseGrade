@@ -41,12 +41,19 @@ void read(CourseGrade &cg);
 
 double median(Grade &g);
 double course(Grade &g);
+//第一次 添加错误处理
 int main()
 {
     CourseGrade courseGrade;
+    try{
     read(courseGrade);
-    computesort(courseGrade);
-    output(courseGrade);
+    //computesort(courseGrade);
+    //output(courseGrade);
+    } catch (const exception &e) {
+        print("Erorr:{}", e.what());
+    } catch (...) {
+        print("Other erorr.");
+    }
 
     return 0;
 }
@@ -57,9 +64,9 @@ void read(CourseGrade &cg)
 
     std::ifstream ifs("../../onegrade.dat");
     if (!ifs) {
-        print("error");
-        return;
-    } else {
+        throw runtime_error("File open fail.");
+    }
+
         string line;
         std::istringstream iss;
         while (std::getline(ifs, line)) {
@@ -70,7 +77,7 @@ void read(CourseGrade &cg)
             } else {
                 iss.clear();
             }
-        }
+
     }
     if (ifs.eof()) print("Reading done! ");
 }
@@ -93,6 +100,7 @@ void computeSort(CourseGrade &cg)
         g.total = course(g);
     }
 }
+
 template<typename T>
 concept Numeric = std::integral<T> || std::floating_point<T>;
 
