@@ -11,6 +11,7 @@ extern void printCG(Coursegrade &cg);
 //第一层分解
 int main()
 {
+    //修改main函数
     Coursegrade coursegrade;
     read(coursegrade);
     computeSort(coursegrade);
