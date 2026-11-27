@@ -15,6 +15,7 @@ int main()
     read(coursegrade);
     computeSort(coursegrade);
     printCG(coursegrade);
+
     return 0;
 }
 

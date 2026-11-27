@@ -1,3 +1,5 @@
+// Grade and CourseGrade module intetface.
+//Created by OuYuhang 2026/11/24
 #pragma once
 
 #include <string>

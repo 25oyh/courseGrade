@@ -20,8 +20,15 @@ target_sources(courseGrade
         coursegrade.dat
 
         coursegrade.h
+        read.h read.cpp
+
+        computeSort.h
+        computeSort.cpp
+        printCG.h
+        printCG.cpp
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
+
 
 )
 
